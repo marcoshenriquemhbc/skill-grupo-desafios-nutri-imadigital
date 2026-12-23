@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill para Criar Grupos de Desafios para Nutricionistas</title>
+<meta name="description" content="Baixe a skill do Claude que organiza tudo para você criar e implementar grupos de desafios de alta conversão. Disponível no nosso grupo VIP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --paper-2:#EFEAE0;
+    --ink:#1E2A22;
+    --ink-soft:#3A4A3F;
+    --sage-deep:#3D5340;
+    --gold:#B08D53;
+    --gold-soft:#D9C39B;
+    --hair:#D8D2C2;
+    --serif:'Lora', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:#000;
+    font-family:var(--sans);font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
+  .wrap-wide{max-width:920px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:var(--serif);margin:0;}
+  h1{color:var(--ink);}
+  h2{color:#000;}
+  p{margin:0 0 16px;}
+
+  .eyebrow{
+    display:inline-block;font-size:13px;font-weight:600;color:#000;
+    background:var(--gold-soft);border:1px solid var(--gold);
+    padding:6px 14px;border-radius:20px;margin-bottom:18px;
+  }
+  .btn{
+    display:inline-block;background:var(--sage-deep);color:var(--paper);
+    font-family:var(--sans);font-weight:600;font-size:17px;
+    padding:16px 30px;border-radius:6px;text-decoration:none;border:none;
+    cursor:pointer;transition:background .15s ease;text-align:center;
+  }
+  .btn:hover{background:var(--ink);}
+  .micro{font-size:12.5px;color:#4a5a4f;text-align:center;margin:14px 0 0;}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(180deg,var(--paper-2) 0%,var(--paper) 70%);
+    padding:64px 0 48px;border-bottom:1px solid var(--hair);
+  }
+  .hero h1{font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-0.01em;margin-bottom:20px;}
+  .hero .sub{font-size:19px;max-width:56ch;margin-bottom:14px;}
+  .hero .reforco{font-family:var(--serif);font-style:italic;font-size:20px;margin-bottom:32px;}
+
+  .metrics{display:flex;gap:14px;margin-top:48px;flex-wrap:wrap;}
+  .metrics .card{
+    flex:1 1 180px;text-align:center;padding:26px 14px;background:#fff;
+    border:1px solid var(--hair);border-radius:10px;box-shadow:0 6px 16px rgba(30,42,34,0.05);
+  }
+  .metrics .icon{
+    width:44px;height:44px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;
+    background:var(--sage-deep);border-radius:50%;color:var(--gold-soft);
+  }
+  .metrics .num{font-family:var(--serif);font-size:22px;margin-bottom:4px;}
+  .metrics .lab{font-size:13px;line-height:1.4;}
+
+  /* BLOCOS */
+  section.block{padding:64px 0;border-bottom:1px solid var(--hair);}
+  section.block.tint{background:var(--paper-2);}
+  .block h2{font-size:29px;line-height:1.25;font-weight:600;margin-bottom:22px;}
+  .block h2.center{text-align:center;}
+
+  .check-list{list-style:none;margin:0;padding:0;}
+  .check-list li{padding:14px 0;border-bottom:1px solid var(--hair);}
+  .check-list li:last-child{border-bottom:none;}
+
+  .quem-section{background:var(--sage-deep);border-bottom:none;}
+  .quem-section h2{color:var(--paper);}
+  .quem-section p,.quem-section li{color:var(--paper);}
+  .quem-list{list-style:none;margin:0;padding:0;}
+  .quem-list li{
+    display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:16px;
+  }
+  .quem-list li:last-child{border-bottom:none;}
+  .quem-list .mark{color:var(--gold-soft);font-family:var(--serif);font-size:18px;flex-shrink:0;}
+
+  .frase{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.4;margin-bottom:18px;}
+
+  /* GRUPO VIP */
+  .vip-box{
+    background:var(--ink);color:var(--paper);border-radius:12px;
+    padding:36px 30px;text-align:center;box-shadow:0 16px 36px rgba(30,42,34,0.18);
+  }
+  .vip-box h2{color:var(--paper);font-size:24px;margin-bottom:12px;}
+  .vip-box .pre{color:#c9d0c9;font-size:16px;margin-bottom:24px;}
+  .vip-list{list-style:none;margin:0 0 26px;padding:0;text-align:left;}
+  .vip-list li{color:#d9ded9;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px;}
+  .vip-list li:last-child{border-bottom:none;}
+  .vip-box .btn{width:100%;max-width:420px;}
+
+  /* DEPOIMENTO */
+  .depoimento-video{
+    max-width:640px;margin:0 auto;position:relative;width:100%;aspect-ratio:16/9;
+    border-radius:12px;overflow:hidden;box-shadow:0 16px 36px rgba(30,42,34,0.15);border:1px solid var(--hair);
+  }
+  .depoimento-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+
+  /* AUTOR */
+  .autor-box{display:flex;gap:32px;align-items:center;}
+  .autor-foto{flex-shrink:0;width:130px;height:130px;border-radius:50%;object-fit:cover;box-shadow:0 10px 24px rgba(30,42,34,0.18);}
+  .autor-texto p{color:#000;}
+
+  .aviso{font-size:13px;color:var(--ink-soft);border-left:3px solid var(--gold);padding:10px 16px;background:#fff;border-radius:4px;text-align:left;}
+  footer{padding:32px 0;text-align:center;font-size:12px;}
+
+  @media(max-width:640px){
+    body{font-size:16px;}
+    .wrap,.wrap-wide{padding:0 18px;}
+    .hero{padding:44px 0 36px;}
+    .hero h1{font-size:28px;}
+    .hero .sub{font-size:17px;}
+    .hero .reforco{font-size:18px;}
+    section.block{padding:44px 0;}
+    .block h2{font-size:22px;}
+    .metrics{gap:10px;}
+    .metrics .card{flex:1 1 30%;padding:18px 10px;}
+    .metrics .num{font-size:17px;}
+    .metrics .lab{font-size:11px;}
+    .btn{width:100%;padding:15px 20px;font-size:16px;}
+    .vip-box{padding:26px 20px;}
+    .vip-box h2{font-size:21px;}
+    .autor-box{flex-direction:column;text-align:center;gap:18px;}
+  }
+</style>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1065101206279687');
+fbq('track', 'PageView');
+</script>
+</head>
+<body>
+
+<!-- Link do grupo VIP usado nos botões: troque LINK_GRUPO_VIP pelo link de convite do grupo -->
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">PARA NUTRICIONISTAS QUE QUEREM LANÇAR UM GRUPO DE DESAFIOS</p>
+    <h1>Baixe a skill do Claude que organiza tudo para você criar e implementar grupos de desafios de alta conversão.</h1>
+    <p class="sub">Essa skill está disponível para todas as nutricionistas que estão dentro do nosso grupo VIP, onde falamos exclusivamente sobre como implementar e ter os melhores resultados com grupos de desafio.</p>
+    <p class="reforco">Por enquanto, a skill é gratuita.</p>
+    <a href="LINK_GRUPO_VIP" class="btn" target="_blank" rel="noopener" data-lead="sim">Clique aqui para entrar e baixar o material</a>
+    <p class="micro">Você será direcionada para o WhatsApp. O link da skill está na descrição do grupo.</p>
+
+    <div class="metrics">
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+        </div>
+        <div class="num">Convites</div>
+        <div class="lab">anúncios e mensagens prontas para o seu grupo</div>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H8l-4 4V5Z"/></svg>
+        </div>
+        <div class="num">Desafios</div>
+        <div class="lab">ações de engajamento e conversão para cada dia</div>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div class="num">Lives</div>
+        <div class="lab">roteiro de cada encontro com o grupo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VÍDEO DE DEPOIMENTO ================= -->
+<section class="block">
+  <div class="wrap-wide">
+    <h2 class="center" style="max-width:none;margin:0 auto 34px;">O que dizem as profissionais que já aplicaram</h2>
+    <div class="depoimento-video">
+      <iframe src="https://www.youtube.com/embed/SsM_6xSaTQk" title="Depoimento" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOR ================= -->
+<section class="block tint">
+  <div class="wrap">
+    <h2>Você já sabe que grupo de desafios funciona. O que trava é o caminho.</h2>
+    <ul class="check-list">
+      <li>O grupo fica no "vou lançar em breve" por semanas</li>
+      <li>Você não sabe o que postar em cada dia do desafio</li>
+      <li>O grupo enche, mas ninguém pede para conversar com você</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= O QUE A SKILL FAZ ================= -->
+<section class="block quem-section">
+  <div class="wrap">
+    <h2>O que a skill faz por você</h2>
+    <ul class="quem-list">
+      <li><span class="mark">-</span> Cria os anúncios e as mensagens de convite do seu grupo</li>
+      <li><span class="mark">-</span> Monta as ações de engajamento e conversão de cada dia</li>
+      <li><span class="mark">-</span> Escreve as regras do grupo, prontas para usar</li>
+      <li><span class="mark">-</span> Organiza as lives e o roteiro de cada dia</li>
+      <li><span class="mark">-</span> Ajuda a escrever a sua oferta</li>
+      <li><span class="mark">-</span> Adapta tudo para o seu nicho</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PARA QUEM É ================= -->
+<section class="block">
+  <div class="wrap">
+    <h2>Para quem é</h2>
+    <p class="frase">Para nutricionistas que já atendem ou estão começando, e querem atrair pacientes sem depender só de indicação.</p>
+    <p>Você não precisa ter muitos seguidores. Precisa de um caminho claro do primeiro convite até a conversa com a pessoa.</p>
+  </div>
+</section>
+
+<!-- ================= GRUPO VIP ================= -->
+<section class="block tint">
+  <div class="wrap">
+    <div class="vip-box">
+      <h2>Entre no grupo VIP e baixe o material</h2>
+      <p class="pre">Um espaço exclusivo para implementar grupos de desafio com os melhores resultados.</p>
+      <ul class="vip-list">
+        <li>✓ Aula semanal ao vivo com estratégias de marketing para grupos de desafios</li>
+        <li>✓ Insights para tirar mais resultado de cada desafio</li>
+        <li>✓ Espaço para tirar dúvidas sobre a skill e a execução</li>
+        <li>✓ Link para baixar a skill na descrição do grupo</li>
+      </ul>
+      <a href="LINK_GRUPO_VIP" class="btn" target="_blank" rel="noopener" data-lead="sim">Clique aqui para entrar e baixar o material</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUTOR ================= -->
+<section class="block">
+  <div class="wrap-wide">
+    <div class="autor-box">
+      <img class="autor-foto" src="https://cdn.jsdelivr.net/gh/marcoshenriquemhbc/ebook-nutri-captacao-pacientes@main/WhatsApp%20Image%202026-07-04%20at%206.52.54%20PM.jpeg" alt="Marcos Henrique">
+      <div class="autor-texto">
+        <p class="eyebrow">SOBRE O AUTOR</p>
+        <h2 style="margin:8px 0 14px;">Quem é Marcos Henrique?</h2>
+        <p>Marcos Henrique é carioca, cristão, especialista em Marketing Digital certificado pela DigitalMarketer (EUA) e agora mergulhando em IA aplicada a marketing digital e vendas online.</p>
+        <p>✅ +10 anos de mercado<br>✅ +100 clientes atendidos<br>✅ +R$3 milhões investidos em anúncios</p>
+        <p>Há mais de 10 anos prestando serviços de marketing digital para pequenas e médias empresas.</p>
+        <p style="margin-bottom:0;">É criador do Sistema POC™ (Posicionamento, Oferta, Campanha), metodologia própria de estruturação de oferta, o Funil de AutoQualificação™, e atua como consultor tendo nutricionistas como um dos principais nichos com que trabalha.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="aviso" style="margin-bottom:16px;">A skill ajuda na organização e na criação de conteúdo. Ela não substitui consulta nem garante resultado. Revise todo material antes de publicar.</p>
+    © 2026. Todos os direitos reservados.
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var botoes = document.querySelectorAll('[data-lead="sim"]');
+    for (var i = 0; i < botoes.length; i++) {
+      botoes[i].addEventListener('click', function(){
+        if (typeof fbq === 'function') { fbq('track', 'Lead'); }
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
