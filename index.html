@@ -138,6 +138,32 @@
     .vip-box h2{font-size:21px;}
     .autor-box{flex-direction:column;text-align:center;gap:18px;}
   }
+
+  .modal{
+    position:fixed;inset:0;background:rgba(30,42,34,0.7);
+    display:none;align-items:center;justify-content:center;padding:20px;z-index:1000;
+  }
+  .modal.aberto{display:flex;}
+  .modal-card{
+    background:var(--paper);border-radius:12px;max-width:480px;width:100%;
+    max-height:90vh;overflow-y:auto;padding:30px 26px;box-shadow:0 20px 48px rgba(0,0,0,0.25);
+  }
+  .modal-card h2{font-family:var(--serif);font-size:22px;color:#000;margin:0 0 18px;text-align:center;line-height:1.25;}
+  .passos{list-style:none;margin:0 0 18px;padding:0;counter-reset:passo;}
+  .passos li{
+    display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:15px;color:#000;
+  }
+  .passos li:last-child{border-bottom:none;}
+  .passos .n{
+    flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--sage-deep);color:var(--paper);
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;
+  }
+  .print-passos{width:100%;border-radius:8px;border:1px solid var(--hair);margin:6px 0 20px;}
+  .modal-card .btn{display:block;width:100%;}
+  .fechar{
+    display:block;margin:14px auto 0;background:none;border:none;color:#000;
+    font-family:var(--sans);font-size:14px;text-decoration:underline;cursor:pointer;
+  }
 </style>
 
 <!-- Meta Pixel -->
@@ -156,7 +182,6 @@ fbq('track', 'PageView');
 </head>
 <body>
 
-<!-- Link do grupo VIP usado nos botões: troque LINK_GRUPO_VIP pelo link de convite do grupo -->
 
 <!-- ================= HERO ================= -->
 <section class="hero">
@@ -165,7 +190,7 @@ fbq('track', 'PageView');
     <h1>Baixe a skill do Claude que organiza tudo para você criar e implementar grupos de desafios de alta conversão.</h1>
     <p class="sub">Essa skill está disponível para todas as nutricionistas que estão dentro do nosso grupo VIP, onde falamos exclusivamente sobre como implementar e ter os melhores resultados com grupos de desafio.</p>
     <p class="reforco">Por enquanto, a skill é gratuita.</p>
-    <a href="LINK_GRUPO_VIP" class="btn" target="_blank" rel="noopener" data-lead="sim">Clique aqui para entrar e baixar o material</a>
+    <button type="button" class="btn abrir-passos">Clique aqui para entrar e baixar o material</button>
     <p class="micro">Você será direcionada para o WhatsApp. O link da skill está na descrição do grupo.</p>
 
     <div class="metrics">
@@ -252,7 +277,7 @@ fbq('track', 'PageView');
         <li>✓ Espaço para tirar dúvidas sobre a skill e a execução</li>
         <li>✓ Link para baixar a skill na descrição do grupo</li>
       </ul>
-      <a href="LINK_GRUPO_VIP" class="btn" target="_blank" rel="noopener" data-lead="sim">Clique aqui para entrar e baixar o material</a>
+      <button type="button" class="btn abrir-passos">Clique aqui para entrar e baixar o material</button>
     </div>
   </div>
 </section>
@@ -281,14 +306,40 @@ fbq('track', 'PageView');
   </div>
 </footer>
 
+
+<!-- Pop-up com o passo a passo para acessar a skill -->
+<div class="modal" id="modal-passos" role="dialog" aria-modal="true" aria-labelledby="titulo-passos">
+  <div class="modal-card">
+    <h2 id="titulo-passos">Como acessar a skill</h2>
+    <ol class="passos">
+      <li><span class="n">1</span><span>Clique no botão abaixo para entrar no grupo VIP no WhatsApp.</span></li>
+      <li><span class="n">2</span><span>Entre no grupo.</span></li>
+      <li><span class="n">3</span><span>Acesse a descrição do grupo e clique no link para baixar a skill.</span></li>
+    </ol>
+    <img class="print-passos" src="PRINT_PASSO_A_PASSO.png" alt="Onde encontrar o link da skill na descrição do grupo">
+    <a href="https://chat.whatsapp.com/BTEUk6qy1Nu4P6zzo3K5yn" class="btn" target="_blank" rel="noopener" id="conversao-meta">Entrar no grupo e baixar a skill</a>
+    <button type="button" class="fechar" id="fechar-passos">Fechar</button>
+  </div>
+</div>
+
 <script>
   (function(){
-    var botoes = document.querySelectorAll('[data-lead="sim"]');
-    for (var i = 0; i < botoes.length; i++) {
-      botoes[i].addEventListener('click', function(){
-        if (typeof fbq === 'function') { fbq('track', 'Lead'); }
+    var modal = document.getElementById('modal-passos');
+    var abrirBotoes = document.querySelectorAll('.abrir-passos');
+    for (var i = 0; i < abrirBotoes.length; i++) {
+      abrirBotoes[i].addEventListener('click', function(){
+        modal.classList.add('aberto');
       });
     }
+    document.getElementById('fechar-passos').addEventListener('click', function(){
+      modal.classList.remove('aberto');
+    });
+    modal.addEventListener('click', function(e){
+      if (e.target === modal) modal.classList.remove('aberto');
+    });
+    document.getElementById('conversao-meta').addEventListener('click', function(){
+      if (typeof fbq === 'function') { fbq('track', 'Lead'); }
+    });
   })();
 </script>
 
