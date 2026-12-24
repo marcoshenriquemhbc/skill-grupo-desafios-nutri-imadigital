@@ -187,6 +187,9 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '1065101206279687');
 fbq('track', 'PageView');
 </script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1065101206279687&ev=PageView&noscript=1"
+/></noscript>
 </head>
 <body>
 
@@ -345,6 +348,7 @@ fbq('track', 'PageView');
     for (var i = 0; i < abrirBotoes.length; i++) {
       abrirBotoes[i].addEventListener('click', function(){
         modal.classList.add('aberto');
+        if (typeof fbq === 'function') { fbq('track', 'ViewContent'); }
       });
     }
     document.getElementById('fechar-passos').addEventListener('click', function(){
