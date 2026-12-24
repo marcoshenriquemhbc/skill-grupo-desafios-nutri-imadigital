@@ -164,6 +164,14 @@
     display:block;margin:14px auto 0;background:none;border:none;color:#000;
     font-family:var(--sans);font-size:14px;text-decoration:underline;cursor:pointer;
   }
+
+  .opcional{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:12px;}
+  .opcional .n{
+    flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#FFFFFF;color:#3E6FA3;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+  }
+  .btn-opcional{background:#6A9FD4;color:#FFFFFF;}
+  .btn-opcional:hover{background:#3E6FA3;}
 </style>
 
 <!-- Meta Pixel -->
@@ -317,6 +325,7 @@ fbq('track', 'PageView');
       <li><span class="n">3</span><span>Acesse a descrição do grupo e clique no link para baixar a skill.</span></li>
     </ol>
     <img class="print-passos" src="PRINT_PASSO_A_PASSO.png" alt="Onde encontrar o link da skill na descrição do grupo">
+    <a href="LINK_AULAS_AO_VIVO" class="btn btn-opcional opcional" target="_blank" rel="noopener"><span class="n">4</span><span>Participar de aulas ao vivo específicas sobre grupos de desafios (opcional)</span></a>
     <a href="https://chat.whatsapp.com/BTEUk6qy1Nu4P6zzo3K5yn" class="btn" target="_blank" rel="noopener" id="conversao-meta">Entrar no grupo e baixar a skill</a>
     <button type="button" class="fechar" id="fechar-passos">Fechar</button>
   </div>
